@@ -19,6 +19,7 @@ A comparação considera apenas os retornos, sem ajuste pelo risco assumido. A s
 - [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf): texto completo da pesquisa, com método, resultados, limitações e referências.
 - [Página online](https://gonzalopcaldas.github.io/multimercados-vs-cdi/): resumo dos resultados com gráficos interativos (arquivo `index.html`).
 - [`notebook/multimercados_vs_cdi.ipynb`](notebook/multimercados_vs_cdi.ipynb): código em Python, executado no Google Colab.
+- [`codigo/multimercados_vs_cdi.py`](codigo/multimercados_vs_cdi.py): cópia do código do notebook em um arquivo Python comum, sem os resultados.
 - [`docs/diario-de-metodologia.md`](docs/diario-de-metodologia.md): registro cronológico das decisões, das datas de obtenção dos dados e das correções, incluindo resultados intermediários.
 - [`graficos/`](graficos): os cinco gráficos do relatório.
 - [`dados/`](dados): bases geradas pelo notebook.
