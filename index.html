@@ -35,11 +35,13 @@ footer{background:var(--deep);color:#fff}footer a{color:#fff}footer p:last-child
 @media(max-width:760px){.two,.half{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1px solid var(--rule)}.row{grid-template-columns:minmax(0,1fr) 4em}.row .t{grid-column:1/-1;order:3}}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}thead th{font-size:14px;color:var(--soft);font-weight:600}.num th+th,.num td{text-align:right}th[scope=row]{font-weight:400}.num tr:last-child>*{font-weight:600}.scroll{overflow-x:auto}
 h3+p{margin-top:4px}.half h3+ul{margin-bottom:22px}
-@media(max-width:600px){table{font-size:14px}th,td{padding-right:8px}.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--rule)}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack th{font-weight:600}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+@media(max-width:600px){.tabs button{padding:0 12px;flex:1}table{font-size:14px}th,td{padding-right:8px}.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--rule)}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack th{font-weight:600}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
 </style></head><body>
 <header class="band">
 <h1>Desempenho dos fundos multimercado brasileiros em relação ao CDI</h1>
+<p class="note">Gonzalo Pereira Caldas, dezembro de 2026. <a href="https://github.com/gonzalopcaldas/multimercados-vs-cdi/blob/main/relatorio/relatorio.pdf">Relatório completo (PDF)</a></p>
 <p>A maioria dos fundos multimercado analisados não obteve rentabilidade superior à do CDI. A pesquisa mede a proporção de fundos que superou essa referência em horizontes de 12, 24 e 36 meses, todos encerrados em 30/11/2026, e inclui os fundos que encerraram suas atividades ao longo do período.</p>
+<p>O CDI corresponde à taxa média dos empréstimos de prazo muito curto entre bancos. Neste trabalho, é utilizado como aproximação da taxa livre de risco e como custo de oportunidade do investidor.</p>
 <div class="two"><div>
 <div class="tabs" role="group" aria-label="Horizonte"><button id="b12">12 meses</button><button id="b24">24 meses</button><button id="b36">36 meses</button></div>
 <h3>Distribuição dos fundos por excesso de retorno em relação ao CDI</h3>
@@ -120,7 +122,7 @@ s.innerHTML=h.map((v,i)=>{const y=(b-t)*v/M;return `<rect x="${i*w+1}" y="${b-y}
 +`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="var(--rule)"/><line x1="${z}" x2="${z}" y1="${t-24}" y2="${b}" stroke="var(--ink)" stroke-width="2"/><text x="${z-8}" y="16" text-anchor="end">Abaixo do CDI</text><text x="${z+8}" y="16" style="fill:var(--teal);font-weight:600">Acima do CDI</text>`
 +[[2,'−35'],[8,'−20'],[16,'CDI'],[24,'+20']].map(([i,l])=>`<text x="${i*w}" y="${b+18}" text-anchor="middle">${l}</text>`).join('')+`<text x="${W/2}" y="${b+38}" text-anchor="middle">diferença em pontos percentuais</text>`
 +h.map((v,i)=>`<rect data-i="${i}" x="${i*w}" y="${t}" width="${w}" height="${b-t}" fill="transparent"/>`).join('')}
-const show=e=>{const i=e.target.dataset?.i;$('tip').textContent=i==null?hint:`${D[cur].h[i]} fundos apresentaram retorno ${faixa(+i)}.`};
+const show=e=>{const i=e.target.dataset?.i;$('tip').textContent=i==null?hint:`${D[cur].h[i]} ${D[cur].h[i]==1?'fundo ficou':'fundos ficaram'} ${faixa(+i)}.`};
 $('hist').addEventListener('pointermove',show);$('hist').addEventListener('pointerdown',show);$('hist').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')$('tip').textContent=hint});
 function set(k){cur=k;const d=D[k];[12,24,36].forEach(x=>$('b'+x).setAttribute('aria-pressed',x==k));$('pct').textContent=d.p;$('cnt').textContent=`${d.w} de ${d.n}`;$('cdi').textContent=d.c;$('low').textContent=d.l;$('gone').textContent=d.g;$('tip').textContent=hint;hist()}
 [12,24,36].forEach(k=>$('b'+k).onclick=()=>set(k));

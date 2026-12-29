@@ -19,11 +19,11 @@ A comparação considera apenas os retornos, sem ajuste pelo risco assumido. A s
 - [`relatorio/relatorio.pdf`](relatorio/relatorio.pdf): texto completo da pesquisa, com método, resultados, limitações e referências.
 - [Página online](https://gonzalopcaldas.github.io/multimercados-vs-cdi/): resumo dos resultados com gráficos interativos (arquivo `index.html`).
 - [`notebook/multimercados_vs_cdi.ipynb`](notebook/multimercados_vs_cdi.ipynb): código em Python, executado no Google Colab.
-- [`docs/diario-de-metodologia.md`](docs/diario-de-metodologia.md): registro das decisões, das datas de obtenção dos dados e das correções.
+- [`docs/diario-de-metodologia.md`](docs/diario-de-metodologia.md): registro cronológico das decisões, das datas de obtenção dos dados e das correções, incluindo resultados intermediários.
 - [`graficos/`](graficos): os cinco gráficos do relatório.
 - [`dados/`](dados): bases geradas pelo notebook.
   - `resultados.csv`: uma linha por fundo e horizonte. Inclui fundos com 20 cotistas ou mais; a amostra principal corresponde a `NR_COTST` igual ou superior a 50.
-  - `fases.csv`: uma linha por fundo e fase dos juros. O arquivo é anterior à correção das cotas iguais a zero (células 72 e 73 do notebook, contadas a partir de zero). As proporções calculadas diretamente a partir dele diferem em menos de 0,2 ponto percentual das apresentadas no relatório, que já incluem a correção.
+  - `fases.csv`: uma linha por fundo e fase dos juros. O arquivo é anterior à correção das cotas iguais a zero (realizada na última execução da etapa 5 do notebook). As proporções calculadas diretamente a partir dele diferem em menos de 0,2 ponto percentual das apresentadas no relatório, que já incluem a correção.
   - `cdi.csv`: taxa diária do CDI, da série 12 do Banco Central.
 
 ## Fontes

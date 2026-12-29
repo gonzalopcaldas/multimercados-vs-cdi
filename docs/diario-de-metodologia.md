@@ -2,6 +2,8 @@
 
 21 de dez. de 2026 · Gonzalo Pereira Caldas
 
+Este diário é um registro de trabalho, escrito ao longo da pesquisa. Ele conserva resultados intermediários e pendências já resolvidas, para que cada decisão possa ser acompanhada. Os resultados finais são os do relatório.
+
 ## Fontes de dados e datas de download
 
 Todos os dados vêm de fontes oficiais. Os arquivos da CVM são atualizados com frequência, então cada número abaixo vale para a data de download indicada.
@@ -26,11 +28,11 @@ As cotas são as do último dia útil de cada novembro. O CDI entra da data inic
 
 Fórmulas usadas:
 
-```latex
+```math
 R_{fundo} = \frac{Cota_{final}}{Cota_{inicial}} - 1
 ```
 
-```latex
+```math
 CDI_{acum} = \prod_{t} \left(1 + \frac{taxa_t}{100}\right) - 1
 ```
 
@@ -198,7 +200,7 @@ Resumo média x mediana (excesso médio = média − CDI, calculado à mão):
 
 Pela média ou pela mediana, os fundos ficaram abaixo do CDI nos três horizontes; muda só o tamanho da diferença.
 
-### Viés de sobrevivência (em andamento, 21/12/2026)
+### Viés de sobrevivência (21/12/2026)
 
 Objetivo: escolher o universo no início (30/11/2023) e acompanhar todos os fundos, inclusive os que fecharam.
 
@@ -388,7 +390,7 @@ O motivo da diferença não foi testado. Hipóteses a investigar: tipo de ativo 
 
 **Conferência independente (21/12/2026).** Os arquivos resultados.csv (6.085 linhas) e cdi.csv (752 dias úteis) foram exportados do Colab, e todos os retornos, CDIs e comparações foram recalculados fora dele. Nenhuma divergência: 250 de 1.426, 418 de 1.673 e 510 de 1.778. A conferência cobre as contas, e não o download nem os filtros.
 
-### Ambientes de juros (em andamento, 21/12/2026)
+### Ambientes de juros (21 a 23/12/2026)
 
 Critério das fases: a direção das mudanças da própria taxa CDI (SGS 12), anualizada por (1 + taxa diária)^252 − 1. Cada fase começa no dia em que a taxa nova passa a valer.
 
@@ -458,7 +460,7 @@ Esses valores diferem um pouco das estatísticas complementares, que usam a amos
 
 Nenhum dos dois bateu o CDI, então os resultados de 17,5% / 25,0% / 28,7% não mudam. Na fase 5, o Seleção ficou praticamente empatado com o CDI (9,03% contra 8,92%). Contá-lo como vencedor mudaria a fase de 27,2% para 27,3%; ele foi mantido como “não bateu”.
 
-Notebook recebido em 23/12/2026. Os resultados das três células de envio de arquivos foram apagados da cópia para o GitHub, porque guardavam os arquivos inteiros (239 MB). O código e os gráficos não foram alterados. Relatório iniciado: ../relatorio/relatorio.pdf
+Notebook recebido em 23/12/2026. Os resultados das três células de envio de arquivos foram apagados da cópia para o GitHub, porque guardavam os arquivos inteiros (239 MB). O código e os gráficos não foram alterados. O [relatório](../relatorio/relatorio.pdf) foi iniciado na mesma data.
 
 **Teste das hipóteses sobre Qualificado e Público Geral (23/12/2026).** Feito pelo Claude com o arquivo resultados.csv, fora do notebook, na amostra principal (50 cotistas ou mais). O tipo do fundo foi identificado pelo nome: “crédito privado” (e as abreviações “cred priv” e “CP”) e “exterior” (e “IE”). Cada linha mostra a proporção que bateu o CDI.
 
@@ -512,12 +514,12 @@ Decisão: o relatório apresenta três hipóteses (crédito privado, taxas e lib
 
 **Pendências:**
 
-- [ ] Conferir o CDI acumulado na Calculadora do Cidadão do Banco Central
-- [ ] Reproduzir o piloto em Python (feito em 21/12/2026, mesmos resultados do Excel)
-- [ ] Ampliar para os 100 maiores e tratar o viés de sobrevivência com o histórico de fundos encerrados
-- [ ] Teste de robustez: por público-alvo e com cortes de 20 e 100 cotistas
+- [ ] Conferir o CDI acumulado na Calculadora do Cidadão do Banco Central (não realizado)
+- [x] Reproduzir o piloto em Python (feito em 21/12/2026, mesmos resultados do Excel)
+- [x] Ampliar para os 100 maiores e tratar o viés de sobrevivência com o histórico de fundos encerrados (feito em 21/12/2026)
+- [x] Teste de robustez: por público-alvo e com cortes de 20 e 100 cotistas (feito em 21/12/2026)
 
-## Registro cronológico
+## Registro cronológico do início do projeto (12 a 21/12/2026)
 
 | Data | O que foi feito | Números registrados |
 | --- | --- | --- |
