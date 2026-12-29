@@ -458,7 +458,7 @@ Esses valores diferem um pouco das estatísticas complementares, que usam a amos
 
 Nenhum dos dois bateu o CDI, então os resultados de 17,5% / 25,0% / 28,7% não mudam. Na fase 5, o Seleção ficou praticamente empatado com o CDI (9,03% contra 8,92%). Contá-lo como vencedor mudaria a fase de 27,2% para 27,3%; ele foi mantido como “não bateu”.
 
-Notebook recebido em 23/12/2026. Os resultados das três células de envio de arquivos foram apagados da cópia para o GitHub, porque guardavam os arquivos inteiros (239 MB). O código e os gráficos não foram alterados. Relatório iniciado: https://claude.ai/artifact/FfJVR3dSgvUym2JVfXTNNh
+Notebook recebido em 23/12/2026. Os resultados das três células de envio de arquivos foram apagados da cópia para o GitHub, porque guardavam os arquivos inteiros (239 MB). O código e os gráficos não foram alterados. Relatório iniciado: ../relatorio/relatorio.pdf
 
 **Teste das hipóteses sobre Qualificado e Público Geral (23/12/2026).** Feito pelo Claude com o arquivo resultados.csv, fora do notebook, na amostra principal (50 cotistas ou mais). O tipo do fundo foi identificado pelo nome: “crédito privado” (e as abreviações “cred priv” e “CP”) e “exterior” (e “IE”). Cada linha mostra a proporção que bateu o CDI.
 
