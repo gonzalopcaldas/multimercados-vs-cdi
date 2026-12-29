@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Multimercados e o CDI</title>
+<meta name="claude:search" content="Página em português com os resultados de uma pesquisa sobre fundos multimercado brasileiros e o CDI. Mostra a proporção de fundos que superou o CDI em 12, 24 e 36 meses, com gráfico de distribuição interativo, resultados por público-alvo e fase de juros, seleção da amostra e tabela do que foi e do que não foi feito. Visual de boletim econômico, branco e verde-petróleo.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1416);--ink:light-dark(#14161a,#eef2f2);--soft:light-dark(#4d565a,#aeb9bb);--rule:light-dark(#d3d9da,#2c383b);--teal:light-dark(#0b5d63,#4fb3ba);--grey:light-dark(#a3afb2,#5d6b6f);--deep:light-dark(#0b5d63,#0a3d42)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}.band>*{max-width:1240px;margin-inline:auto}
+h1,h2,.n{font-family:"Libre Caslon Text",Georgia,serif;font-weight:400;line-height:1.1}
+h1{font-size:clamp(32px,5vw,52px);margin-block:0 14px;text-wrap:balance}
+h2{font-size:clamp(25px,3vw,36px);margin-block:0 12px;text-wrap:balance}
+h3{font-size:16px;margin:0 0 4px}p{max-width:68ch;margin:0 0 14px}
+section{border-top:1px solid var(--rule)}
+.two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.half{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.side{border-left:1px solid var(--rule);padding-left:clamp(16px,2vw,28px)}
+.side div{padding-block:12px;border-bottom:1px solid var(--rule)}.side div:last-child{border:0}
+.n{display:block;font-size:34px}.big{font-size:64px;color:var(--teal)}
+small,.note{font-size:14px;color:var(--soft)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 18px;border:1px solid var(--grey);background:none;color:var(--ink);border-radius:4px;cursor:pointer}
+button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+svg{display:block;width:100%;overflow:visible}svg text{font:13px Inter,system-ui,sans-serif;fill:var(--soft)}
+#tip{min-height:24px;font-size:14px;color:var(--soft);margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 4em;gap:4px 14px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}.bar{height:16px;border-radius:0 4px 4px 0;background:var(--grey)}.on{background:var(--teal)}
+.pt{margin-bottom:20px}
+ul{padding-left:1.1em;margin:0;max-width:68ch}li{margin-bottom:10px}a{color:var(--teal)}
+footer{background:var(--deep);color:#fff}footer a{color:#fff}footer p:last-child{margin:0}
+@media(max-width:760px){.two,.half{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:1px solid var(--rule)}.row{grid-template-columns:minmax(0,1fr) 4em}.row .t{grid-column:1/-1;order:3}}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:10px 12px 10px 0;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}thead th{font-size:14px;color:var(--soft);font-weight:600}.num th+th,.num td{text-align:right}th[scope=row]{font-weight:400}.num tr:last-child>*{font-weight:600}.scroll{overflow-x:auto}
+h3+p{margin-top:4px}.half h3+ul{margin-bottom:22px}
+@media(max-width:600px){table{font-size:14px}th,td{padding-right:8px}.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--rule)}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack th{font-weight:600}.stack td::before{content:attr(data-l) ": ";font-weight:600}}
+</style></head><body>
+<header class="band">
+<h1>Desempenho dos fundos multimercado brasileiros em relação ao CDI</h1>
+<p>A maioria dos fundos multimercado analisados não obteve rentabilidade superior à do CDI. A pesquisa mede a proporção de fundos que superou essa referência em horizontes de 12, 24 e 36 meses, todos encerrados em 30/11/2026, e inclui os fundos que encerraram suas atividades ao longo do período.</p>
+<div class="two"><div>
+<div class="tabs" role="group" aria-label="Horizonte"><button id="b12">12 meses</button><button id="b24">24 meses</button><button id="b36">36 meses</button></div>
+<h3>Distribuição dos fundos por excesso de retorno em relação ao CDI</h3>
+<svg id="hist" height="330" role="img" aria-label="Distribuição dos fundos por excesso de retorno em relação ao CDI, em pontos percentuais"></svg>
+<div id="tip" aria-live="polite"></div>
+</div><div class="side">
+<div><span class="n big" id="pct"></span>dos fundos superaram o CDI</div>
+<div><span class="n" id="cnt"></span>fundos com retorno superior ao CDI</div>
+<div><span class="n" id="cdi"></span>de CDI acumulado no período</div>
+<div><span class="n" id="gone"></span>dos fundos não apresentavam cota em 30/11/2026</div>
+<div><span class="n" id="low"></span>seria a proporção caso nenhum desses fundos sem cota tivesse superado o CDI</div>
+</div></div>
+<p class="note">A comparação considera apenas os retornos, sem ajuste pelo risco assumido. Superar o CDI não significa, por si só, que o risco tenha sido compensado.</p></header>
+<section class="band">
+<h2>Interpretação dos resultados</h2>
+<div class="half"><div>
+<p>Em nenhum dos três horizontes a proporção de fundos que superou o CDI alcançou um terço da amostra. Mesmo na hipótese de que todos os fundos sem cota ao final tivessem superado o CDI, a proporção permaneceria abaixo de 50%.</p>
+<p>No horizonte de 36 meses, o excesso de retorno mediano foi de −6,2 pontos percentuais.</p>
+</div><div>
+<p>A proporção foi maior nos horizontes mais longos. Esse resultado, porém, não permite concluir que a permanência por mais tempo no investimento eleve a probabilidade de superar o CDI, pois os três períodos terminam na mesma data e se sobrepõem.</p>
+</div></div>
+</section>
+<section class="band">
+<h2>Resultados por público-alvo e por patrimônio</h2>
+<p>Nos horizontes de 24 e 36 meses, a proporção de fundos para investidores qualificados que superou o CDI foi quase o dobro da observada entre os fundos para o público geral. Em 12 meses, a diferença foi pequena.</p>
+<div class="half" id="pub"></div>
+<div class="half"><div>
+<h3>Possíveis explicações para a diferença</h3>
+<p>A causa não foi identificada. O relatório apresenta três hipóteses: maior presença de crédito privado entre os fundos para investidores qualificados, diferença nas taxas cobradas e maior liberdade de alocação. A exclusão dos fundos de crédito privado reduz a diferença, mas não a elimina. A hipótese das taxas não pôde ser testada, e o teste sobre a liberdade de alocação não foi conclusivo.</p>
+</div><div>
+<h3>Fundos de maior patrimônio</h3>
+<p>Entre os 100 fundos de maior patrimônio líquido no início de cada período, a proporção que superou o CDI foi de 20% em 12 meses e de 23% em 24 e em 36 meses. O maior porte, portanto, não esteve associado de forma consistente a um desempenho superior.</p>
+</div></div>
+<p class="note">São investidores qualificados, entre outros, aqueles que possuem investimentos financeiros superiores a R$ 1 milhão e atestam essa condição por escrito, bem como as pessoas naturais aprovadas em exames ou certificações aceitos pela CVM.</p>
+</section>
+<section class="band">
+<h2>Resultados por ambiente de juros</h2>
+<p>A fase em que os juros permaneceram estáveis no menor nível do período foi a única na qual mais da metade dos fundos superou o CDI.</p>
+<div class="half"><div><h3>CDI ao ano, de novembro de 2023 a novembro de 2026</h3>
+<svg id="rate" height="270" role="img" aria-label="CDI anual: recua de 12,15% para 10,40%, sobe até 14,90% e recua para 13,65%"></svg></div>
+<div><h3>Proporção de fundos que superaram o CDI em cada fase</h3><div id="ph"></div></div></div>
+<div class="half" style="margin-top:24px"><p>Uma possível explicação, apresentada como hipótese, é que, quanto menor o CDI, menor é o retorno necessário para superá-lo. Esse argumento é parcial, pois parte da carteira dos fundos pode acompanhar o próprio CDI. Além disso, na fase de alta a proporção foi maior do que nas duas fases de queda.</p>
+<p>Essa fase é também a mais curta das cinco, o que pode ter influenciado o resultado. Como as fases têm durações diferentes e inferiores a 12 meses, as suas proporções não são diretamente comparáveis às dos horizontes de 12, 24 e 36 meses. Trata-se de uma associação, e não de uma relação de causa e efeito.</p></div>
+</section>
+<section class="band">
+<h2>Seleção da amostra e método</h2>
+<div class="half"><div>
+<h3>Fundos remanescentes após cada filtro</h3>
+<div class="scroll"><table class="num"><thead><tr><th scope="col">Etapa</th><th scope="col">36 meses</th><th scope="col">24 meses</th><th scope="col">12 meses</th></tr></thead><tbody id="fun"></tbody></table></div>
+<p class="note" style="margin-top:12px">Datas de seleção: 30/11/2023, 29/11/2024 e 28/11/2025, respectivamente.</p></div><div>
+<h3>Procedimentos adotados</h3>
+<ul><li>A seleção foi realizada na data inicial de cada horizonte. A seleção pela data final excluiria os fundos encerrados ao longo do período, o que produziria o chamado viés de sobrevivência.</li>
+<li>Os fundos encerrados foram comparados ao CDI até a sua última cota válida.</li>
+<li>O valor da cota já reflete as taxas cobradas no âmbito do fundo, como as de administração e de performance.</li>
+<li>O mínimo de 50 cotistas tem como principal objetivo excluir fundos master que não apresentam esse termo em sua denominação. Com mínimos de 20 ou de 100 cotistas, os resultados variaram, no máximo, 1,4 ponto percentual.</li></ul></div></div>
+</section>
+<section class="band">
+<h2>Alcance e limitações</h2>
+<p>A tabela distingue os procedimentos que foram realizados daqueles que não foram. Alguns dos procedimentos não realizados, como o ajuste por amortizações, podem afetar as proporções calculadas. Os demais restringem as conclusões que podem ser extraídas.</p>
+<table class="stack"><thead><tr><th scope="col">Aspecto</th><th scope="col">O que foi feito</th><th scope="col">O que não foi feito</th></tr></thead><tbody id="lim"></tbody></table>
+<p style="margin-top:20px">Os resultados refletem as condições específicas do período analisado, e outros períodos poderiam conduzir a resultados distintos. Esta pesquisa não tem como objetivo recomendar ou desaconselhar o investimento em fundos multimercado.</p>
+</section>
+<footer class="band">
+<p>Pesquisa de Gonzalo Pereira Caldas, dezembro de 2026. Os cálculos principais foram realizados em Python, no Google Colab. Os testes com base na denominação dos fundos, a análise dos 100 fundos de maior patrimônio e esta página foram elaborados com o assistente de inteligência artificial Claude, também utilizado como apoio na programação, na redação e na revisão.</p>
+<p>Fontes: <a href="https://dados.cvm.gov.br/dataset/fi-doc-inf_diario">Informe Diário</a> e <a href="https://dados.cvm.gov.br/dataset/fi-cad">Informação Cadastral</a> da CVM, e série 12 (CDI) do Sistema Gerenciador de Séries Temporais do Banco Central.</p>
+</footer>
+<script>{
+const $=i=>document.getElementById(i),f=(x,d=1)=>x.toFixed(d).replace('.',',').replace('-','−');
+const D={12:{h:[55,12,1,4,6,8,20,8,13,17,51,87,113,268,266,247,132,53,18,11,13,4,3,9,2,1,0,4],w:'250',n:'1.426',p:'17,5%',c:'14,15%',l:'16,1%',g:'8%'},
+24:{h:[81,5,6,15,14,12,15,19,36,63,67,75,145,212,236,254,191,48,49,32,19,18,11,10,7,6,4,23],w:'418',n:'1.673',p:'25,0%',c:'30,12%',l:'18,0%',g:'21%'},
+36:{h:[83,7,23,20,21,20,39,51,43,70,157,133,140,153,146,162,135,142,60,37,18,13,9,3,8,7,4,74],w:'510',n:'1.778',p:'28,7%',c:'44,22%',l:'19,3%',g:'27%'}};
+let cur=36;
+const faixa=i=>i==0?'mais de 37,5 pontos abaixo do CDI':i==27?'27,5 pontos ou mais acima do CDI':i<16?`entre ${f(40-2.5*i)} e ${f(37.5-2.5*i)} pontos abaixo do CDI`:`entre ${f(2.5*i-40)} e ${f(2.5*i-37.5)} pontos acima do CDI`;
+const hint='Selecione uma barra para consultar o número de fundos. As extremidades reúnem os valores extremos.';
+function hist(){const s=$('hist'),W=s.clientWidth,H=330,b=H-44,t=46,h=D[cur].h,M=Math.max(...h),w=W/28,z=16*w;if(!W)return;
+s.innerHTML=h.map((v,i)=>{const y=(b-t)*v/M;return `<rect x="${i*w+1}" y="${b-y}" width="${w-2}" height="${y}" rx="2" fill="var(--${i<16?'grey':'teal'})"/>`}).join('')
++`<line x1="0" x2="${W}" y1="${b}" y2="${b}" stroke="var(--rule)"/><line x1="${z}" x2="${z}" y1="${t-24}" y2="${b}" stroke="var(--ink)" stroke-width="2"/><text x="${z-8}" y="16" text-anchor="end">Abaixo do CDI</text><text x="${z+8}" y="16" style="fill:var(--teal);font-weight:600">Acima do CDI</text>`
++[[2,'−35'],[8,'−20'],[16,'CDI'],[24,'+20']].map(([i,l])=>`<text x="${i*w}" y="${b+18}" text-anchor="middle">${l}</text>`).join('')+`<text x="${W/2}" y="${b+38}" text-anchor="middle">diferença em pontos percentuais</text>`
++h.map((v,i)=>`<rect data-i="${i}" x="${i*w}" y="${t}" width="${w}" height="${b-t}" fill="transparent"/>`).join('')}
+const show=e=>{const i=e.target.dataset?.i;$('tip').textContent=i==null?hint:`${D[cur].h[i]} fundos apresentaram retorno ${faixa(+i)}.`};
+$('hist').addEventListener('pointermove',show);$('hist').addEventListener('pointerdown',show);$('hist').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')$('tip').textContent=hint});
+function set(k){cur=k;const d=D[k];[12,24,36].forEach(x=>$('b'+x).setAttribute('aria-pressed',x==k));$('pct').textContent=d.p;$('cnt').textContent=`${d.w} de ${d.n}`;$('cdi').textContent=d.c;$('low').textContent=d.l;$('gone').textContent=d.g;$('tip').textContent=hint;hist()}
+[12,24,36].forEach(k=>$('b'+k).onclick=()=>set(k));
+const R=[[0,12.15],[10,11.65],[43,11.15],[76,10.65],[109,10.4],[203,10.65],[238,11.15],[261,12.15],[294,13.15],[327,14.15],[359,14.65],[389,14.9],[578,14.65],[606,14.4],[639,14.15],[674,13.9],[703,13.65]],P=[0,109,203,389,578,752];
+function rate(){const s=$('rate'),W=s.clientWidth;if(!W)return;const X=i=>i/752*W,Y=r=>250-(r-9.5)/6*200;
+let p='';R.forEach(([i,r],j)=>{p+=(j?`V${Y(r)}`:`M0 ${Y(r)}`)+`H${X(R[j+1]?R[j+1][0]:752)}`});
+s.innerHTML=P.slice(0,5).map((a,i)=>`<rect x="${X(a)}" y="26" width="${X(P[i+1]-a)}" height="230" fill="var(--teal)" opacity="${i==1?.18:0}"/>${i?`<line x1="${X(a)}" x2="${X(a)}" y1="26" y2="256" stroke="var(--rule)"/>`:''}<text x="${X((a+P[i+1])/2)}" y="16" text-anchor="middle" style="font-weight:600">${i+1}</text>`).join('')
++`<path d="${p}" fill="none" stroke="var(--teal)" stroke-width="2.5"/><line x1="0" x2="${W}" y1="256" y2="256" stroke="var(--rule)"/><text x="2" y="${Y(12.15)-9}">12,15%</text><text x="${X(156)}" y="${Y(10.4)+20}" text-anchor="middle">10,40%</text><text x="${X(483)}" y="${Y(14.9)-9}" text-anchor="middle">14,90%</text><text x="${W}" y="${Y(13.65)+20}" text-anchor="end">13,65%</text>`}
+const row=(l,v,m,on,t)=>`<div class="row"><span>${l}</span><div class="t"><div class="bar${on?' on':''}" style="width:${v/m*100}%"></div></div><b>${t||f(v)+'%'}</b></div>`;
+$('ph').innerHTML=[['1. Queda<br><small>30/11/2023 a 09/05/2024</small>',32.5],['2. Estável no menor nível<br><small>09/05/2024 a 19/09/2024</small>',55.2],['3. Alta<br><small>19/09/2024 a 20/06/2025</small>',37.3],['4. Estável no maior nível<br><small>20/06/2025 a 19/03/2026</small>',31.7],['5. Queda<br><small>19/03/2026 a 30/11/2026</small>',27.2]].map(([l,v],i)=>row(l,v,60,i==1)).join('');
+$('pub').innerHTML=[['Fundos para investidores qualificados',[19.7,34.2,39.3],1],['Fundos para o público geral',[16.1,18.7,21.5],0]].map(([t,a,o])=>`<div class="pt"><h3>${t}</h3>${a.map((v,i)=>row([12,24,36][i]+' meses',v,45,o)).join('')}</div>`).join('');
+$('fun').innerHTML=[["Fundos com cota na data", "25.626", "25.512", "25.051"], ["Multimercado", "16.562", "14.986", "13.724"], ["Não exclusivos", "12.346", "9.588", "7.280"], ["Público Geral ou Qualificado", "4.290", "4.046", "3.527"], ["Sem “MASTER” no nome", "3.977", "3.683", "3.230"], ["50 cotistas ou mais", "1.778", "1.673", "1.426"]].map(([l,...v])=>`<tr><th scope="row">${l}</th>${v.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('');
+$('lim').innerHTML=[["Desempenho", "Comparação do retorno acumulado de cada fundo com o CDI acumulado no mesmo período", "Cálculo de volatilidade, do índice de Sharpe ou de outra medida de risco"], ["Referência de comparação", "Uso do CDI, em termos nominais, para todos os fundos", "Verificação da referência própria de cada fundo e desconto da inflação"], ["Fundos master", "Exclusão pelo termo “MASTER” na denominação e pelo mínimo de 50 cotistas", "Identificação de fundos de cotas distintos que investem em um mesmo master"], ["Peso dos fundos", "Contagem de cada fundo com o mesmo peso", "Ponderação pelo patrimônio líquido"], ["Fundos encerrados", "Inclusão na amostra e comparação com o CDI até a última cota válida", "Investigação do motivo do encerramento e do destino posterior dos recursos"], ["Valor da cota", "Uso do valor informado à CVM, com a manutenção dos retornos extremos", "Ajuste por amortizações e outros eventos, bem como confirmação da causa dos casos atípicos"], ["Custos e tributos", "Uso da cota, que já reflete as taxas cobradas no âmbito do fundo", "Desconto de tributos e de taxas de entrada ou saída"], ["Ambiente de juros", "Comparação da proporção de fundos acima do CDI em cinco fases", "Testes de significância estatística e controle de fatores como a bolsa e o câmbio"], ["Público-alvo", "Comparação entre os grupos e testes exploratórios com base na denominação dos fundos", "Identificação da causa da diferença e análise das taxas cobradas"], ["Porte", "Comparação dos 100 fundos de maior patrimônio líquido na data inicial com o conjunto da amostra", "Análise das demais faixas de patrimônio"]].map(([l,a,b])=>`<tr><th scope="row">${l}</th><td data-l="Feito">${a}</td><td data-l="Não feito">${b}</td></tr>`).join('');
+set(36);rate();const ro=new ResizeObserver(()=>{hist();rate()});ro.observe($('hist'));ro.observe($('rate'));
+}</script></body></html>
